@@ -490,6 +490,8 @@ function UserMessageView({ message, cwd, onOpenFile, entryId, onFork, forkEntryI
     >
       <div style={{ display: "flex", alignItems: "flex-end", gap: 6, maxWidth: "85%" }}>
         <div
+          className="message-user-bubble"
+          data-editing={isEditing || undefined}
           style={{
             flex: 1,
             minWidth: 0,
@@ -1041,10 +1043,12 @@ export function ThinkingBlock({ block, duration, sessionId, entryId, blockIndex 
   }, [expanded, block.deferred, content, sessionId, entryId, blockIndex]);
 
   return (
-    <div style={{
-      display: "flex", alignItems: "flex-start", gap: 6, minWidth: 0,
-      border: "1px solid var(--border)",
-      borderRadius: 7,
+    <div
+      className="thinking-block"
+      style={{
+        display: "flex", alignItems: "flex-start", gap: 6, minWidth: 0,
+        border: "1px solid var(--border)",
+        borderRadius: 7,
       padding: "6px 10px",
       background: "var(--bg)",
       fontFamily: "var(--font-mono)",
@@ -1229,6 +1233,7 @@ function ToolCallBlock({ block, result, notRun, duration, clock, onOpenSubagent,
 
   return (
     <div
+      className="tool-card"
       data-tool-state={isError ? "error" : pending ? "pending" : "done"}
       style={{
         borderRadius: 7,

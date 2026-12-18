@@ -922,6 +922,7 @@ export function ChatWindow({ session, searchTarget, onSearchTargetHandled, initi
   const chatRootRef = useRef<HTMLDivElement | null>(null);
   const transcriptShown = !loading && !error && !isEmptyNew;
   const showsMinimapRail = !isMobile && !isEmptyNew;
+  const bottomAreaRef = useRef<HTMLDivElement | null>(null);
   useLayoutEffect(() => {
     const root = chatRootRef.current;
     const container = scrollContainerRef.current;
@@ -943,6 +944,22 @@ export function ChatWindow({ session, searchTarget, onSearchTargetHandled, initi
       root.style.removeProperty("--chat-scrollbar");
     };
   }, [scrollContainerRef, transcriptShown]);
+  // The composer floats over the transcript (app/design-overrides.css): its
+  // height becomes the transcript's bottom padding, so the last message can
+  // scroll clear of the frosted island at any composer size.
+  useLayoutEffect(() => {
+    const root = chatRootRef.current;
+    const area = bottomAreaRef.current;
+    if (!root || !area || !transcriptShown || typeof ResizeObserver === "undefined") return;
+    const apply = () => root.style.setProperty("--chat-bottom-height", `${area.offsetHeight}px`);
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(area);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--chat-bottom-height");
+    };
+  }, [transcriptShown]);
   const messageCwd = session?.cwd ?? newSessionCwd ?? undefined;
   const webCardSessionId = session?.id;
   const webCards = useWebCards(webCardSessionId, messageCwd, webCardsRevision);
@@ -990,10 +1007,15 @@ export function ChatWindow({ session, searchTarget, onSearchTargetHandled, initi
       const contentEnd = spacer.getBoundingClientRect().top
         - containerTop
         + container.scrollTop;
+      // The floating composer's room is the scroll container's bottom padding:
+      // it is scrollable space too, so the spacer must leave it out or the
+      // "scroll to bottom" that follows a streamed chunk pushes the anchored
+      // prompt up by that padding, behind the top bar.
+      const paddingBottom = Number.parseFloat(getComputedStyle(container).paddingBottom) || 0;
       const nextPromptAnchorSpacerHeight = getPromptAnchorSpacerHeight(
         targetTop,
         contentEnd,
-        container.clientHeight,
+        Math.max(0, container.clientHeight - paddingBottom),
       );
 
       const isInitialMeasurement = !promptAnchorAdjustmentDoneRef.current;
@@ -1025,6 +1047,8 @@ export function ChatWindow({ session, searchTarget, onSearchTargetHandled, initi
     observer?.observe(container);
     observer?.observe(messageContent);
     observer?.observe(userMessage);
+    // A taller composer (queue, attachments) changes the bottom padding above.
+    if (bottomAreaRef.current) observer?.observe(bottomAreaRef.current);
     return () => {
       disposed = true;
       if (promptAnchorUpdateRef.current === updatePromptAnchorSpacer) {
@@ -1140,6 +1164,7 @@ export function ChatWindow({ session, searchTarget, onSearchTargetHandled, initi
     <div
       ref={chatRootRef}
       className="chat-content relative flex h-full min-w-0 flex-col overflow-hidden"
+      data-chat-state={isEmptyNew ? "empty" : "messages"}
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       onDragEnter={handleDragEnter}
       onDragOver={handleDragOver}
@@ -1536,7 +1561,7 @@ export function ChatWindow({ session, searchTarget, onSearchTargetHandled, initi
         />
       )}
 
-      <div className="relative flex min-h-0 flex-col">
+      <div ref={bottomAreaRef} className="chat-bottom-area relative flex min-h-0 flex-col">
         {!isEmptyNew && (
           <div
             style={{

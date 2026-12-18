@@ -490,6 +490,9 @@ export const ChatMinimap = memo(function ChatMinimap({
         width: MINIMAP_WIDTH,
         flexShrink: 0,
         position: "relative",
+        // Above the floating composer feather (app/design-overrides.css), so the
+        // minimap stays clickable and undimmed beside the composer.
+        zIndex: 30,
         cursor: "pointer",
         userSelect: "none",
         borderLeft: "1px solid var(--border)",

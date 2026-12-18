@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import { useI18n } from "@/hooks/useI18n";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { SelectorRow } from "./SelectorRow";
@@ -305,7 +306,7 @@ export function ModelSelector({
         )}
       </button>
 
-      {open && anchorRect && (() => {
+      {open && anchorRect && typeof document !== "undefined" && createPortal((() => {
         // Fixed coordinates belong to the layout viewport, which a phone
         // keyboard does not shrink and a pinch zoom can pan past: measure from
         // the visible part's edges and hang an upward panel from `top` rather
@@ -334,6 +335,14 @@ export function ModelSelector({
             ref={panelRef}
             role="listbox"
             className={openAbove ? "motion-open-up" : "motion-open-down"}
+            // Portaled to body: Escape still closes it while focus is in the filter.
+            onKeyDown={(event) => {
+              if (event.key !== "Escape") return;
+              event.preventDefault();
+              event.stopPropagation();
+              setFilter("");
+              setOpen(false);
+            }}
             aria-label={ariaLabel}
             style={{
               position: "fixed",
@@ -456,7 +465,7 @@ export function ModelSelector({
             </div>
           </div>
         );
-      })()}
+      })(), document.body)}
     </div>
   );
 }

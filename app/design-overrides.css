@@ -1,0 +1,476 @@
+/*
+ * Spatial (macOS / Arc) — Smoky Mist Continuous Glass structural overrides.
+ *
+ * Layered over app/globals.css, app/sidebar.css, app/settings.css and friends
+ * (imported last in app/layout.tsx). All colours come from the tokens in
+ * app/design-tokens.css, so every built-in theme keeps working; the default
+ * light / dark themes carry the full spatial palette.
+ *
+ * Safari 16.2 / Chrome 111 / Firefox 111: no bare nesting, no oklch()/light-dark();
+ * every backdrop-filter ships a -webkit- prefix and an @supports fallback.
+ */
+
+/* ───────────── 1. One continuous smoky surface behind the whole window ───────────── */
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg);
+  background-image: var(--sp-shell-image);
+}
+
+.app-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--sp-grain);
+  background-size: 140px 140px;
+  opacity: var(--sp-grain-opacity);
+  mix-blend-mode: overlay;
+}
+
+.app-shell > .sidebar-container,
+.app-shell > .app-center,
+.app-shell > .right-panel-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ───────────── 2. Sidebar: same-family translucent veil + hairline ───────────── */
+
+.sidebar-container {
+  background: var(--sp-sidebar-bg);
+  border-right: 1px solid var(--border-hairline);
+}
+
+.sidebar-container .session-sidebar {
+  background: transparent;
+}
+
+/* Quiet selected pill (light floating white / dark soft grey) */
+.session-tree-row.is-selected {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme="dark"] .session-tree-row.is-selected {
+  background: rgba(255, 255, 255, 0.085);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+html[data-theme="light"] .session-tree-row.is-selected {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+/* ───────────── 3. Center column + frosted top bar ───────────── */
+
+.app-center {
+  background: var(--sp-center-bg);
+}
+
+.app-top-bar-wrap {
+  background: transparent !important;
+}
+
+.app-top-bar {
+  /* Positioned above the transcript and composer (z 25) so the fixed top-panel
+     dropdown rendered inside the bar paints over the chat content. */
+  z-index: 50;
+  background: transparent;
+}
+
+/* The blur lives on a pseudo-element: backdrop-filter on the bar itself would
+   make it the containing block and stacking context of the fixed top panels. */
+.app-top-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--sp-topbar-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 var(--sp-inset-top);
+}
+
+/* ───────────── 4. Right panel: translucent panel + glass tab strip ───────────── */
+
+.right-panel-container {
+  background: var(--sp-panel-bg);
+  border-left: 1px solid var(--border-hairline);
+}
+
+.right-panel-tabs {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  border-bottom: 1px solid var(--border-hairline) !important;
+}
+
+.right-panel-tabs::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--sp-panel-tabs-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+.right-panel-container .right-panel-header-button {
+  background: transparent;
+  border-left: 1px solid var(--border-hairline);
+}
+
+/* ───────────── 5. Floating frosted composer over the transcript ───────────── */
+
+/* Only the main center column's transcript floats its composer; side chats in
+   the right panel (data-chat-state also present there) keep the flow layout. */
+@media (min-width: 641px) and (min-height: 501px) {
+  .app-center .chat-content[data-chat-state="messages"] > .chat-bottom-area {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    padding-top: 32px;
+    background: var(--sp-fade);
+    pointer-events: none;
+  }
+
+  .app-center .chat-content[data-chat-state="messages"] > .chat-bottom-area > .chat-input-shell,
+  .app-center .chat-content[data-chat-state="messages"] > .chat-bottom-area > div:last-child {
+    pointer-events: auto;
+  }
+
+  .app-center .chat-content[data-chat-state="messages"] > div.overflow-hidden > .scrollbar-subtle {
+    padding-bottom: calc(var(--chat-bottom-height, 150px) + 22px);
+  }
+
+  /* The scroll-to-bottom button (bottom: 100%) sits 32px too high above the island. */
+  .app-center .chat-content[data-chat-state="messages"] > .chat-bottom-area > div:first-child {
+    transform: translateY(22px);
+  }
+}
+
+/* Phones in landscape and the open on-screen keyboard: the composer returns to the flow. */
+html[data-keyboard-open] .app-center .chat-bottom-area {
+  position: static;
+  padding-top: 0;
+  background: none;
+  pointer-events: auto;
+}
+
+html[data-keyboard-open] .app-center .chat-content[data-chat-state="messages"] > div.overflow-hidden > .scrollbar-subtle {
+  padding-bottom: 0;
+}
+
+html[data-keyboard-open] .app-center .chat-content[data-chat-state="messages"] > .chat-bottom-area > div:first-child {
+  transform: none;
+}
+
+/* Frosted composer island — unless compact (side chat) or carrying the inline
+   bash / streaming-guide border colour, which stays as the inline style set it. */
+[data-composer-box]:not([data-compact]) {
+  position: relative;
+  border-radius: 16px !important;
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow:
+    var(--sp-shadow-composer),
+    inset 0 1px 0 var(--sp-inset-top) !important;
+}
+
+[data-composer-box]:not([data-compact]):not([data-bash]):not([data-streaming-queue]) {
+  background:
+    var(--sp-composer-bg) padding-box,
+    var(--sp-glass-edge) border-box !important;
+  border: 1px solid transparent !important;
+}
+
+[data-composer-box]:not([data-compact])[data-bash],
+[data-composer-box]:not([data-compact])[data-streaming-queue] {
+  background: var(--sp-composer-bg) !important;
+}
+
+[data-composer-box]:not([data-compact]):not([data-bash]):not([data-streaming-queue]):focus-within {
+  border-color: color-mix(in srgb, var(--accent) 62%, transparent) !important;
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent),
+    0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent),
+    var(--sp-shadow-composer) !important;
+}
+
+.chat-input-shell {
+  background: transparent;
+}
+
+/* ───────────── 6. Chat surfaces: bubbles, thinking, tool cards ───────────── */
+
+.message-user-bubble {
+  border-radius: 14px !important;
+  padding: 9px 14px !important;
+}
+
+/* An editing bubble keeps its inline accent tint / ring (data-editing). */
+.message-user-bubble:not([data-editing]) {
+  background: var(--sp-user-bubble-bg) !important;
+  border: 1px solid var(--sp-user-bubble-border) !important;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 var(--sp-inset-top) !important;
+}
+
+.thinking-block {
+  background: var(--sp-slot-bg) !important;
+  border: 1px solid var(--sp-slot-border) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--sp-inset-top) 60%, transparent),
+    0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+
+[data-tool-state] {
+  border-radius: 10px !important;
+  border: 1px solid var(--sp-slot-border) !important;
+  background: var(--sp-slot-bg) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--sp-inset-top) 60%, transparent),
+    0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+
+[data-tool-state="error"] {
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent) !important;
+  background: color-mix(in srgb, var(--danger) 4%, var(--sp-slot-bg)) !important;
+}
+
+/* ───────────── 7. Settings dialog: liquid glass ───────────── */
+
+.settings-dialog-backdrop {
+  background: var(--sp-backdrop-dim);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.settings-dialog-surface {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background:
+    var(--sp-dialog-bg) padding-box,
+    var(--sp-glass-edge) border-box;
+  box-shadow:
+    var(--sp-shadow-dialog),
+    inset 0 1px 0 var(--sp-inset-top);
+}
+
+.settings-dialog-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 15px;
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+}
+
+.settings-dialog-header {
+  border-bottom-color: var(--border-hairline);
+}
+
+.config-sidebar {
+  background: color-mix(in srgb, var(--bg-panel) 35%, transparent);
+  border-right-color: var(--border-hairline);
+}
+
+@media (max-width: 640px) {
+  .settings-dialog-backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .settings-dialog-surface {
+    background: var(--bg);
+    border-radius: 0;
+  }
+  .settings-dialog-surface::before {
+    display: none;
+  }
+}
+
+/* ───────────── 8. Syntax colours for the default themes ───────────── */
+
+html[data-theme="light"] .token.comment,
+html[data-theme="light"] .token.prolog,
+html[data-theme="light"] .token.doctype,
+html[data-theme="light"] .token.cdata,
+html[data-theme="dark"] .token.comment,
+html[data-theme="dark"] .token.prolog,
+html[data-theme="dark"] .token.doctype,
+html[data-theme="dark"] .token.cdata {
+  color: var(--sp-syn-cmt) !important;
+  font-style: italic;
+}
+
+html[data-theme="light"] .token.keyword,
+html[data-theme="light"] .token.atrule,
+html[data-theme="light"] .token.rule,
+html[data-theme="light"] .token.important,
+html[data-theme="dark"] .token.keyword,
+html[data-theme="dark"] .token.atrule,
+html[data-theme="dark"] .token.rule,
+html[data-theme="dark"] .token.important {
+  color: var(--sp-syn-kw) !important;
+}
+
+html[data-theme="light"] .token.string,
+html[data-theme="light"] .token.char,
+html[data-theme="light"] .token.attr-value,
+html[data-theme="light"] .token.regex,
+html[data-theme="light"] .token.url,
+html[data-theme="dark"] .token.string,
+html[data-theme="dark"] .token.char,
+html[data-theme="dark"] .token.attr-value,
+html[data-theme="dark"] .token.regex,
+html[data-theme="dark"] .token.url {
+  color: var(--sp-syn-str) !important;
+}
+
+html[data-theme="light"] .token.function,
+html[data-theme="light"] .token.class-name,
+html[data-theme="dark"] .token.function,
+html[data-theme="dark"] .token.class-name {
+  color: var(--sp-syn-fn) !important;
+}
+
+html[data-theme="light"] .token.number,
+html[data-theme="light"] .token.boolean,
+html[data-theme="light"] .token.constant,
+html[data-theme="light"] .token.symbol,
+html[data-theme="dark"] .token.number,
+html[data-theme="dark"] .token.boolean,
+html[data-theme="dark"] .token.constant,
+html[data-theme="dark"] .token.symbol {
+  color: var(--sp-syn-num) !important;
+}
+
+html[data-theme="light"] .token.property,
+html[data-theme="light"] .token.tag,
+html[data-theme="light"] .token.attr-name,
+html[data-theme="light"] .token.variable,
+html[data-theme="dark"] .token.property,
+html[data-theme="dark"] .token.tag,
+html[data-theme="dark"] .token.attr-name,
+html[data-theme="dark"] .token.variable {
+  color: var(--sp-syn-prop) !important;
+}
+
+/* ───────────── 9. Small shared polish ───────────── */
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+/* Overlay panels (phone drawer, compact right panel, full-width viewer) sit on
+   top of the chat: they need a solid surface, not the translucent veil. */
+@media (max-width: 640px) {
+  .sidebar-container {
+    background: var(--bg-panel) !important;
+  }
+  .right-panel-container {
+    background: var(--bg) !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 959px) {
+  .right-panel-container {
+    background: var(--bg) !important;
+  }
+}
+
+.right-panel-container.right-panel-open.right-panel-full-width {
+  background: var(--bg) !important;
+}
+
+/* Gradient call-to-action: the send key (ready), primary settings buttons, switches. */
+.chat-send-button[data-ready] {
+  background: var(--sp-cta-bg) !important;
+  color: var(--sp-cta-color) !important;
+  box-shadow: var(--sp-cta-shadow) !important;
+}
+
+.config-button-primary {
+  background: var(--sp-cta-bg);
+  border-color: transparent;
+  color: var(--sp-cta-color);
+  box-shadow: var(--sp-cta-shadow);
+}
+
+.config-button-primary:not(:disabled):hover {
+  background: var(--sp-cta-bg);
+  color: var(--sp-cta-color);
+  filter: brightness(1.06);
+}
+
+.config-switch[aria-checked="true"] {
+  background: var(--sp-cta-bg);
+  border-color: transparent;
+}
+
+/* The high-contrast themes keep solid surfaces and no blur. */
+html[data-theme="contrast-light"] .app-top-bar::before,
+html[data-theme="contrast-light"] .right-panel-tabs::before,
+html[data-theme="contrast-light"] .chat-composer-row,
+html[data-theme="contrast-light"] [data-composer-box]:not([data-compact]),
+html[data-theme="contrast-light"] .settings-dialog-surface::before,
+html[data-theme="contrast-light"] .settings-dialog-backdrop,
+html[data-theme="contrast-dark"] .app-top-bar::before,
+html[data-theme="contrast-dark"] .right-panel-tabs::before,
+html[data-theme="contrast-dark"] .chat-composer-row,
+html[data-theme="contrast-dark"] [data-composer-box]:not([data-compact]),
+html[data-theme="contrast-dark"] .settings-dialog-surface::before,
+html[data-theme="contrast-dark"] .settings-dialog-backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Settings inputs follow the glass language */
+.settings-general input[type="range"] {
+  accent-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-composer-row,
+  .settings-dialog-surface {
+    transition: none !important;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-top-bar::before {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .right-panel-tabs::before {
+    background: var(--bg-panel);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .chat-composer-row,
+  [data-composer-box]:not([data-compact]) {
+    background: var(--bg) !important;
+  }
+  .settings-dialog-backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .settings-dialog-surface {
+    background: var(--bg);
+  }
+  .settings-dialog-surface::before {
+    display: none;
+  }
+}

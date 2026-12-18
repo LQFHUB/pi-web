@@ -1,0 +1,262 @@
+/*
+ * Spatial (macOS / Arc) — Smoky Mist Continuous Glass design tokens.
+ *
+ * The fork's chosen visual direction (public/style-demos/styles/spatial.css v5).
+ * Loaded after app/globals.css and the per-area sheets (see app/layout.tsx), so
+ * these values win over the defaults. The 13 built-in theme ids are kept: the
+ * default light and dark themes get the full spatial palette; other themes keep
+ * their own base palette and inherit the ambient mix below (derived from their
+ * accent / success tokens) plus the structural overrides in design-overrides.css.
+ */
+
+:root {
+  --border-hairline: color-mix(in srgb, var(--border) 70%, transparent);
+
+  /* The interface font: spatial's local stack (all Windows / macOS built-ins), then pi-web's default. */
+  --font-ui-default: "Segoe UI Variable Text", "Segoe UI Variable", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* Frosted grain (offline SVG feTurbulence; no external assets). */
+  --sp-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  --sp-grain-opacity: 0.025;
+
+  /* Ambient irregular mist (generic defaults for the non light/dark themes). */
+  --sp-a1: color-mix(in srgb, var(--accent) 20%, transparent);
+  --sp-a2: color-mix(in srgb, var(--success) 15%, transparent);
+  --sp-a3: color-mix(in srgb, var(--accent) 12%, transparent);
+  --sp-a4: color-mix(in srgb, var(--success) 10%, transparent);
+  --sp-a1-soft: color-mix(in srgb, var(--sp-a1) 43%, transparent);
+  --sp-a2-soft: color-mix(in srgb, var(--sp-a2) 40%, transparent);
+  --sp-a3-soft: color-mix(in srgb, var(--sp-a3) 38%, transparent);
+  --sp-a4-soft: color-mix(in srgb, var(--sp-a4) 36%, transparent);
+  --sp-shell-base: linear-gradient(135deg, var(--bg-panel) 0%, var(--bg) 48%, var(--bg-panel) 100%);
+  --sp-conic: transparent;
+  --sp-shell-image:
+    radial-gradient(ellipse 38% 46% at 8% 88%, var(--sp-a1) 0%, var(--sp-a1-soft) 43%, transparent 76%),
+    radial-gradient(ellipse 56% 26% at 38% 16%, var(--sp-a2) 0%, var(--sp-a2-soft) 45%, transparent 78%),
+    radial-gradient(ellipse 34% 58% at 64% 52%, var(--sp-a3) 0%, var(--sp-a3-soft) 45%, transparent 78%),
+    radial-gradient(ellipse 50% 24% at 46% 86%, var(--sp-a4) 0%, var(--sp-a4-soft) 44%, transparent 76%),
+    var(--sp-conic),
+    var(--sp-shell-base);
+
+  /* Continuous translucent surfaces: sidebar / center / right panel share the shell image. */
+  --sp-glass-edge: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.4) 55%, rgba(147, 185, 228, 0.25) 100%);
+  --sp-sidebar-bg: linear-gradient(180deg, color-mix(in srgb, var(--bg-panel) 60%, transparent) 0%, color-mix(in srgb, var(--bg-panel) 25%, transparent) 100%);
+  --sp-panel-bg: color-mix(in srgb, var(--bg-panel) 60%, transparent);
+  --sp-panel-tabs-bg: color-mix(in srgb, var(--bg-panel) 70%, transparent);
+  --sp-topbar-bg: linear-gradient(180deg, color-mix(in srgb, var(--bg) 72%, transparent), color-mix(in srgb, var(--bg) 54%, transparent));
+  --sp-composer-bg: linear-gradient(155deg, color-mix(in srgb, var(--bg) 82%, transparent) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 100%);
+  --sp-dialog-bg: linear-gradient(155deg, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 78%, transparent) 100%);
+  --sp-slot-bg: color-mix(in srgb, var(--tool-bg) 78%, transparent);
+  --sp-slot-border: color-mix(in srgb, var(--border) 85%, transparent);
+  --sp-user-bubble-bg: linear-gradient(145deg, color-mix(in srgb, var(--bg) 80%, transparent) 0%, color-mix(in srgb, var(--user-bg) 70%, transparent) 100%);
+  --sp-user-bubble-border: color-mix(in srgb, var(--border) 60%, transparent);
+  --sp-fade: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg) 16%, transparent) 42%, color-mix(in srgb, var(--bg) 78%, transparent) 80%, color-mix(in srgb, var(--bg) 95%, transparent) 100%);
+  --sp-backdrop-dim: rgba(15, 23, 42, 0.30);
+  --sp-shadow-composer: 0 12px 32px -10px rgba(15, 23, 42, 0.16), 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+  --sp-shadow-dialog: 0 24px 60px -14px rgba(15, 23, 42, 0.24), 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+  --sp-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --sp-inset-top: rgba(255, 255, 255, 0.5);
+  --sp-center-bg: linear-gradient(180deg, color-mix(in srgb, var(--bg) 55%, transparent) 0%, color-mix(in srgb, var(--bg) 68%, transparent) 100%);
+  --sp-cta-bg: linear-gradient(135deg, color-mix(in srgb, var(--accent) 86%, #ffffff) 0%, var(--accent) 100%);
+  --sp-cta-color: var(--accent-contrast);
+  --sp-cta-shadow: 0 4px 14px -4px color-mix(in srgb, var(--accent) 40%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --sp-syn-kw: var(--accent);
+  --sp-syn-str: var(--success);
+  --sp-syn-prop: var(--text);
+  --sp-syn-fn: var(--accent);
+  --sp-syn-num: var(--warning);
+  --sp-syn-cmt: var(--text-dim);
+}
+
+/* Generic dark themes (pine / dusk / ember / slate / zenburn / contrast-dark):
+   dark glass edges, highlights and shadows. The exact dark palette follows. */
+html.dark {
+  --sp-glass-edge: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(114, 183, 245, 0.10) 100%);
+  --sp-inset-top: rgba(255, 255, 255, 0.08);
+  --sp-shadow-composer: 0 16px 40px -12px rgba(0, 0, 0, 0.62), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  --sp-shadow-dialog: 0 28px 76px -14px rgba(0, 0, 0, 0.72), 0 4px 14px -4px rgba(0, 0, 0, 0.5);
+  --sp-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --sp-backdrop-dim: rgba(0, 0, 0, 0.45);
+  --sp-grain-opacity: 0.038;
+}
+
+/* light — Pearl Mist (Morning Glacier & Sage Mist) */
+html[data-theme="light"] {
+  --bg: #f6f8fa;
+  --bg-panel: #eef3f6;
+  --bg-hover: rgba(15, 23, 42, 0.045);
+  --bg-selected: rgba(15, 23, 42, 0.075);
+  --border: rgba(15, 23, 42, 0.10);
+  --border-hairline: rgba(15, 23, 42, 0.068);
+  --text: #12171e;
+  --text-muted: #3f4958;
+  --text-dim: #495466;
+  --accent: #0850a8;
+  --accent-hover: #063f86;
+  --accent-contrast: #ffffff;
+  --user-bg: rgba(15, 23, 42, 0.04);
+  --assistant-bg: #f6f8fa;
+  --tool-bg: #f1f3f6;
+  --bg-subtle: rgba(15, 23, 42, 0.038);
+  --danger: #b01929;
+  --warning: #873e00;
+  --success: #115c30;
+  --diff-added-bg: rgba(22, 163, 74, 0.11);
+  --diff-removed-bg: rgba(220, 38, 38, 0.11);
+
+  --sp-a1: rgba(45, 168, 158, 0.28);
+  --sp-a2: rgba(78, 152, 232, 0.24);
+  --sp-a3: rgba(139, 128, 224, 0.20);
+  --sp-a4: rgba(56, 189, 186, 0.18);
+  --sp-shell-base: linear-gradient(135deg, #edf2f5 0%, #f5f7fa 48%, #f1f4f9 100%);
+  --sp-conic: conic-gradient(
+    from 215deg at -8% 108%,
+    transparent 0deg,
+    rgba(45, 168, 158, 0.09) 48deg,
+    transparent 105deg,
+    rgba(78, 152, 232, 0.08) 170deg,
+    rgba(139, 128, 224, 0.07) 225deg,
+    transparent 290deg,
+    transparent 360deg
+  );
+  --sp-glass-edge: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(147, 185, 228, 0.28) 100%);
+  --sp-sidebar-bg: linear-gradient(180deg, rgba(240, 244, 247, 0.34) 0%, rgba(238, 243, 246, 0.14) 100%);
+  --sp-panel-bg: rgba(244, 247, 250, 0.36);
+  --sp-panel-tabs-bg: rgba(244, 247, 250, 0.55);
+  --sp-topbar-bg: linear-gradient(180deg, rgba(250, 252, 254, 0.68), rgba(250, 252, 254, 0.52));
+  --sp-composer-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 250, 252, 0.68) 100%);
+  --sp-dialog-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 250, 252, 0.76) 100%);
+  --sp-slot-bg: rgba(244, 247, 250, 0.78);
+  --sp-slot-border: rgba(15, 23, 42, 0.08);
+  --sp-user-bubble-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, rgba(241, 246, 252, 0.68) 100%);
+  --sp-user-bubble-border: rgba(15, 23, 42, 0.07);
+  --sp-fade: linear-gradient(to bottom, transparent 0%, rgba(244, 247, 251, 0.16) 42%, rgba(244, 247, 251, 0.78) 80%, rgba(244, 247, 251, 0.95) 100%);
+  --sp-grain-opacity: 0.025;
+  --sp-backdrop-dim: rgba(15, 23, 42, 0.30);
+  --sp-center-bg: linear-gradient(180deg, rgba(252, 253, 254, 0.28) 0%, rgba(250, 251, 253, 0.38) 100%);
+  --sp-cta-bg: linear-gradient(135deg, #1a6dd6 0%, #0957b5 100%);
+  --sp-cta-color: #ffffff;
+  --sp-cta-shadow: 0 4px 14px -4px rgba(9, 87, 181, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --sp-shadow-composer: 0 12px 32px -10px rgba(15, 23, 42, 0.16), 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+  --sp-shadow-dialog: 0 24px 60px -14px rgba(15, 23, 42, 0.24), 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+  --sp-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --sp-inset-top: rgba(255, 255, 255, 0.62);
+
+  --sp-syn-kw: #084da3;
+  --sp-syn-str: #0f5e3a;
+  --sp-syn-prop: #383ea8;
+  --sp-syn-fn: #681fa8;
+  --sp-syn-num: #884100;
+  --sp-syn-cmt: #4c5768;
+}
+
+/* dark — Obsidian Smoke (Obsidian Pine & Aurora Veil) */
+html[data-theme="dark"] {
+  --bg: #15181c;
+  --bg-panel: #111416;
+  --bg-hover: rgba(255, 255, 255, 0.055);
+  --bg-selected: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.085);
+  --border-hairline: rgba(255, 255, 255, 0.065);
+  --text: #eef1f5;
+  --text-muted: #b4bcc8;
+  --text-dim: #96a0b0;
+  --accent: #78bcf7;
+  --accent-hover: #9cd0fa;
+  --accent-contrast: #0b1524;
+  --user-bg: rgba(255, 255, 255, 0.055);
+  --assistant-bg: #15181c;
+  --tool-bg: #121417;
+  --bg-subtle: rgba(255, 255, 255, 0.05);
+  --danger: #ff9199;
+  --warning: #f8c85a;
+  --success: #62e396;
+  --diff-added-bg: rgba(74, 222, 128, 0.12);
+  --diff-removed-bg: rgba(248, 113, 113, 0.13);
+
+  --sp-a1: rgba(28, 112, 98, 0.36);
+  --sp-a2: rgba(48, 104, 156, 0.24);
+  --sp-a3: rgba(34, 118, 126, 0.20);
+  --sp-a4: rgba(92, 76, 158, 0.18);
+  --sp-shell-base: linear-gradient(132deg, #111416 0%, #15181c 48%, #13151a 100%);
+  --sp-conic: conic-gradient(
+    from 212deg at -8% 108%,
+    transparent 0deg,
+    rgba(42, 110, 108, 0.09) 52deg,
+    transparent 118deg,
+    rgba(64, 96, 148, 0.08) 182deg,
+    rgba(98, 82, 152, 0.06) 238deg,
+    transparent 300deg,
+    transparent 360deg
+  );
+  --sp-glass-edge: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(114, 183, 245, 0.10) 100%);
+  --sp-sidebar-bg: linear-gradient(180deg, rgba(16, 18, 21, 0.28) 0%, rgba(14, 17, 20, 0.10) 100%);
+  --sp-panel-bg: rgba(18, 20, 24, 0.36);
+  --sp-panel-tabs-bg: rgba(18, 20, 24, 0.55);
+  --sp-topbar-bg: linear-gradient(180deg, rgba(24, 26, 29, 0.78), rgba(24, 26, 29, 0.60));
+  --sp-composer-bg: linear-gradient(160deg, rgba(34, 38, 44, 0.74) 0%, rgba(24, 27, 32, 0.66) 100%);
+  --sp-dialog-bg: linear-gradient(160deg, rgba(32, 35, 41, 0.82) 0%, rgba(22, 25, 29, 0.76) 100%);
+  --sp-slot-bg: rgba(12, 14, 17, 0.76);
+  --sp-slot-border: rgba(255, 255, 255, 0.075);
+  --sp-user-bubble-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(114, 183, 245, 0.075) 100%);
+  --sp-user-bubble-border: rgba(255, 255, 255, 0.09);
+  --sp-fade: linear-gradient(to bottom, transparent 0%, rgba(18, 21, 25, 0.16) 42%, rgba(18, 21, 25, 0.80) 80%, rgba(18, 21, 25, 0.95) 100%);
+  --sp-grain-opacity: 0.038;
+  --sp-backdrop-dim: rgba(0, 0, 0, 0.45);
+  --sp-center-bg: linear-gradient(180deg, rgba(22, 25, 29, 0.30) 0%, rgba(20, 22, 26, 0.40) 100%);
+  --sp-cta-bg: linear-gradient(135deg, #7cc0f8 0%, #5ea8ee 100%);
+  --sp-cta-color: #0b1524;
+  --sp-cta-shadow: 0 4px 16px -4px rgba(94, 168, 238, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --sp-shadow-composer: 0 16px 40px -12px rgba(0, 0, 0, 0.62), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  --sp-shadow-dialog: 0 28px 76px -14px rgba(0, 0, 0, 0.72), 0 4px 14px -4px rgba(0, 0, 0, 0.5);
+  --sp-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --sp-inset-top: rgba(255, 255, 255, 0.08);
+
+  --sp-syn-kw: #7dd3fc;
+  --sp-syn-str: #6ee7b7;
+  --sp-syn-prop: #93c5fd;
+  --sp-syn-fn: #d8b4fe;
+  --sp-syn-num: #fcd34d;
+  --sp-syn-cmt: #929cad;
+}
+
+/* High-contrast themes promise WCAG AAA solid surfaces: no mist, no grain, no glass. */
+html[data-theme="contrast-light"],
+html[data-theme="contrast-dark"] {
+  --sp-shell-image: none;
+  --sp-grain-opacity: 0;
+  --sp-sidebar-bg: var(--bg-panel);
+  --sp-panel-bg: var(--bg);
+  --sp-panel-tabs-bg: var(--bg-panel);
+  --sp-topbar-bg: var(--bg-panel);
+  /* Layered backgrounds need an <image> in every non-final layer: a bare color would
+     invalidate the whole declaration. */
+  --sp-composer-bg: linear-gradient(var(--bg), var(--bg));
+  --sp-dialog-bg: linear-gradient(var(--bg), var(--bg));
+  --sp-slot-bg: var(--bg-panel);
+  --sp-slot-border: var(--border);
+  --sp-user-bubble-bg: var(--bg-panel);
+  --sp-user-bubble-border: var(--border);
+  --sp-fade: linear-gradient(to bottom, transparent 0%, var(--bg) 70%);
+  --sp-glass-edge: linear-gradient(var(--border), var(--border));
+  --sp-inset-top: transparent;
+  --sp-center-bg: var(--bg);
+  --sp-backdrop-dim: rgba(0, 0, 0, 0.6);
+  --sp-cta-bg: var(--accent);
+  --sp-cta-color: var(--accent-contrast);
+  --sp-cta-shadow: none;
+  --sp-shadow-composer: none;
+  --sp-shadow-dialog: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --sp-shadow-card: none;
+}
+
+/* Zenburn's mid-grey surfaces need more opacity to keep text crisp. */
+html[data-theme="zenburn"] {
+  --sp-sidebar-bg: linear-gradient(180deg, color-mix(in srgb, var(--bg-panel) 88%, transparent) 0%, color-mix(in srgb, var(--bg-panel) 72%, transparent) 100%);
+  --sp-panel-bg: color-mix(in srgb, var(--bg-panel) 86%, transparent);
+  --sp-panel-tabs-bg: color-mix(in srgb, var(--bg-panel) 88%, transparent);
+  --sp-center-bg: linear-gradient(180deg, color-mix(in srgb, var(--bg) 78%, transparent) 0%, color-mix(in srgb, var(--bg) 86%, transparent) 100%);
+  --sp-composer-bg: linear-gradient(color-mix(in srgb, var(--bg-panel) 94%, transparent), color-mix(in srgb, var(--bg-panel) 94%, transparent));
+  --sp-dialog-bg: linear-gradient(color-mix(in srgb, var(--bg-panel) 95%, transparent), color-mix(in srgb, var(--bg-panel) 95%, transparent));
+  --sp-slot-bg: color-mix(in srgb, var(--tool-bg) 88%, transparent);
+}

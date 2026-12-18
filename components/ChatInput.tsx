@@ -2501,6 +2501,10 @@ export const ChatInput = memo(forwardRef<ChatInputHandle, Props>(function ChatIn
           })()}
           <div
             className={stackedComposer ? undefined : "chat-composer-row"}
+            data-composer-box=""
+            data-compact={compact || undefined}
+            data-bash={bashMode || undefined}
+            data-streaming-queue={(isStreaming && Boolean(onSteer || onFollowUp)) || undefined}
             style={{
               minWidth: 0,
               display: "flex",
@@ -2659,6 +2663,8 @@ export const ChatInput = memo(forwardRef<ChatInputHandle, Props>(function ChatIn
             <button
               onClick={handleSend}
               disabled={!value.trim() && !attachedImages.length}
+              className="chat-send-button"
+              data-ready={(value.trim() || attachedImages.length) ? "" : undefined}
               title={t("chat.send")}
               aria-label={t("chat.send")}
               style={{
