@@ -1,0 +1,343 @@
+/*
+ * Readability layer for the assistant's final Markdown answer.
+ *
+ * Loaded after design-overrides.css. Scoped to the final text blocks of an
+ * assistant message, so user bubbles, tool cards, compaction notices and
+ * extension dialogs keep their own typography.
+ *
+ * Safari 16.2 / Chrome 111 / Firefox 111: no bare nesting, no oklch()/light-dark(),
+ * no @property. Heading sizes stay relative to .markdown-body, so the
+ * --chat-content-font-size setting still scales headings, tables and code.
+ */
+
+/* ───────────── 1. Headings and reading rhythm ───────────── */
+
+[data-message-role="assistant"] [data-message-text] .markdown-body {
+  line-height: 1.76;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body h1,
+[data-message-role="assistant"] [data-message-text] .markdown-body h2,
+[data-message-role="assistant"] [data-message-text] .markdown-body h3,
+[data-message-role="assistant"] [data-message-text] .markdown-body h4 {
+  color: var(--text);
+  letter-spacing: 0;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body h1,
+[data-message-role="assistant"] [data-message-text] .markdown-body h2 {
+  position: relative;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body h1 {
+  position: relative;
+  margin: 26px 0 10px;
+  padding-left: 13px;
+  font-size: 1.32em;
+}
+
+/* Accent rail marks the chapter start without colouring the heading text. */
+[data-message-role="assistant"] [data-message-text] .markdown-body h1::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.22em;
+  bottom: 0.22em;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 45%, transparent));
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body h2 {
+  margin: 24px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 0;
+  font-size: 1.18em;
+  background-image: linear-gradient(
+    90deg,
+    var(--accent) 0,
+    color-mix(in srgb, var(--accent) 55%, transparent) 4em,
+    var(--border-hairline) 4em,
+    var(--border-hairline) 100%
+  );
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 1px;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body h3 {
+  margin: 18px 0 6px;
+  font-size: 1.06em;
+  color: color-mix(in srgb, var(--text) 86%, var(--accent));
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body h4 {
+  font-size: 1em;
+  margin: 14px 0 5px;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body > :is(h1, h2, h3):first-child {
+  margin-top: 4px;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body h2 + h3 {
+  margin-top: 12px;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body p {
+  margin: 0 0 11px;
+}
+
+/* A loose list item's own paragraph keeps no margin, as it had in globals.css. */
+[data-message-role="assistant"] [data-message-text] .markdown-body li > p {
+  margin: 0;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body ul,
+[data-message-role="assistant"] [data-message-text] .markdown-body ol {
+  margin: 6px 0 11px;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body li {
+  margin: 4px 0;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body li:last-child {
+  margin-bottom: 0;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body li > ul,
+[data-message-role="assistant"] [data-message-text] .markdown-body li > ol {
+  margin: 4px 0;
+}
+
+/* Keep the reply's stats line tight under its last block. */
+[data-message-role="assistant"] [data-message-text] .markdown-body > :last-child,
+[data-message-role="assistant"] [data-message-text] .markdown-body > :is(ul, ol):last-child > li:last-child {
+  margin-bottom: 0;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body hr {
+  margin: 16px 0;
+}
+
+/* ───────────── 2. Inline code: quiet wash, no box outline ───────────── */
+
+[data-message-role="assistant"] [data-message-text] .markdown-body .markdown-inline-code {
+  background: color-mix(in srgb, var(--bg-subtle) 75%, transparent);
+  box-shadow: none;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 0.89em;
+  overflow-wrap: anywhere;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body a .markdown-inline-code {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--accent);
+}
+
+/* File links (no target, not an in-page anchor): accent text + clear underline,
+   with a quiet wash on hover so the whole path reads as one clickable token. */
+[data-message-role="assistant"] [data-message-text] .markdown-body a:not([target]):not([href^="#"]) {
+  padding: 0 2px;
+  margin: 0 -2px;
+  border-radius: 4px;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  overflow-wrap: anywhere;
+  transition: background-color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body a:not([target]):not([href^="#"]):hover {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  text-decoration-color: var(--accent);
+}
+
+/* ───────────── 3. Blockquote as a callout for the TL;DR block ───────────── */
+
+[data-message-role="assistant"] [data-message-text] .markdown-body blockquote {
+  margin: 10px 0;
+  padding: 10px 14px 10px 16px;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--accent) 10%, var(--sp-slot-bg)) 0%,
+    color-mix(in srgb, var(--accent) 4%, var(--sp-slot-bg)) 55%,
+    var(--sp-slot-bg) 100%
+  );
+  box-shadow: var(--sp-shadow-card), inset 0 1px 0 var(--sp-inset-top);
+  color: var(--text);
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body blockquote strong {
+  color: color-mix(in srgb, var(--accent) 72%, var(--text));
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* ───────────── 4. Code blocks on the spatial slot material ───────────── */
+
+[data-message-role="assistant"] [data-message-text] .markdown-body .markdown-code-block {
+  border: 1px solid var(--sp-slot-border);
+  border-radius: 10px;
+  background: var(--sp-slot-bg);
+  box-shadow: var(--sp-shadow-card);
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body .markdown-code-header {
+  background: color-mix(in srgb, var(--bg-panel) 70%, var(--sp-slot-bg));
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+/* ───────────── 5. Tables: readable cells, rounded frame, clear scroll cue ───────────── */
+
+[data-message-role="assistant"] [data-message-text] .markdown-body .markdown-table-frame {
+  border: 1px solid var(--sp-slot-border);
+  border-radius: 10px;
+  background: var(--sp-slot-bg);
+  box-shadow: var(--sp-shadow-card);
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body .markdown-table-wrap {
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text-dim) 38%, transparent) transparent;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body .markdown-table-wrap::-webkit-scrollbar {
+  height: 8px;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body .markdown-table-wrap::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-dim) 38%, transparent);
+  border-radius: 999px;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body .markdown-table-wrap::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-dim) 58%, transparent);
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body th,
+[data-message-role="assistant"] [data-message-text] .markdown-body td {
+  max-width: 380px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body th {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 8%, var(--sp-slot-bg)),
+    color-mix(in srgb, var(--bg-panel) 70%, var(--sp-slot-bg))
+  );
+  color: var(--text);
+  border-bottom-color: color-mix(in srgb, var(--accent) 24%, var(--border-hairline));
+}
+
+@media (max-width: 640px) {
+  [data-message-role="assistant"] [data-message-text] .markdown-body th,
+  [data-message-role="assistant"] [data-message-text] .markdown-body td {
+    max-width: 220px;
+    padding: 6px 9px;
+  }
+}
+
+/* ───────────── 6. details / summary cards ───────────── */
+
+[data-message-role="assistant"] [data-message-text] .markdown-body details {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--sp-slot-border);
+  border-radius: 10px;
+  background: var(--sp-slot-bg);
+  box-shadow: var(--sp-shadow-card);
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body details > summary {
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body details > summary::marker {
+  color: var(--accent);
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body details[open] > summary {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+[data-message-role="assistant"] [data-message-text] .markdown-body details > :last-child {
+  margin-bottom: 0;
+}
+
+/* ───────────── 7. Process steps: separate rail from the final answer ───────────── */
+
+[data-process-details] > div + div {
+  margin-inline-start: 5px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--border-hairline);
+}
+
+/* The expanded sticky header carries an inline background: var(--bg); give it a
+   rounded panel colour so the smoky surface never shows a hard full-width bar. */
+[data-process-details] [data-process-header][style] {
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 8px;
+  background: var(--bg-panel) !important;
+  box-shadow: var(--sp-shadow-card), 0 0 0 1px var(--border-hairline);
+}
+
+/* ───────────── 8. Assistant footer: quiet until hovered or focused ───────────── */
+
+[data-message-role="assistant"] .assistant-message-footer {
+  opacity: 0.36;
+  transition: opacity 0.16s ease;
+}
+
+[data-message-role="assistant"]:hover .assistant-message-footer,
+[data-message-role="assistant"]:focus-within .assistant-message-footer {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  [data-message-role="assistant"] .assistant-message-footer {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-message-role="assistant"] .assistant-message-footer {
+    transition: none;
+  }
+}
+
+/* ───────────── 9. High-contrast themes keep their solid promise ───────────── */
+
+html[data-theme="contrast-light"] [data-message-role="assistant"] [data-message-text] .markdown-body blockquote,
+html[data-theme="contrast-dark"] [data-message-role="assistant"] [data-message-text] .markdown-body blockquote,
+html[data-theme="contrast-light"] [data-message-role="assistant"] [data-message-text] .markdown-body details,
+html[data-theme="contrast-dark"] [data-message-role="assistant"] [data-message-text] .markdown-body details,
+html[data-theme="contrast-light"] [data-message-role="assistant"] [data-message-text] .markdown-body th,
+html[data-theme="contrast-dark"] [data-message-role="assistant"] [data-message-text] .markdown-body th {
+  background: var(--bg-panel);
+  border-bottom-color: var(--border);
+}
+
+html[data-theme="contrast-light"] [data-message-role="assistant"] [data-message-text] .markdown-body .markdown-code-block,
+html[data-theme="contrast-dark"] [data-message-role="assistant"] [data-message-text] .markdown-body .markdown-code-block,
+html[data-theme="contrast-light"] [data-message-role="assistant"] [data-message-text] .markdown-body .markdown-table-frame,
+html[data-theme="contrast-dark"] [data-message-role="assistant"] [data-message-text] .markdown-body .markdown-table-frame {
+  box-shadow: none;
+}
