@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <path id="bubble" d="M 160 36 H 352 A 116 116 0 0 1 468 152 V 344 A 116 116 0 0 1 352 460 H 236 C 196 474 126 492 62 498 C 66 472 58 430 44 380 V 152 A 116 116 0 0 1 160 36 Z"/>
+    <clipPath id="clip"><use href="#bubble"/></clipPath>
+    <linearGradient id="base" x1="86" y1="42" x2="436" y2="478" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0C5866"/>
+      <stop offset="0.46" stop-color="#124C8C"/>
+      <stop offset="1" stop-color="#3B2F7A"/>
+    </linearGradient>
+    <radialGradient id="glowTeal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(108 430) rotate(-28) scale(230 190)">
+      <stop offset="0" stop-color="#37C7B8" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#2DA89E" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#2DA89E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowAzure" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(438 78) rotate(32) scale(230 190)">
+      <stop offset="0" stop-color="#6FB4FF" stop-opacity="0.92"/>
+      <stop offset="0.5" stop-color="#4E98E8" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#4E98E8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIris" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(420 432) rotate(-18) scale(230 190)">
+      <stop offset="0" stop-color="#9C8FF0" stop-opacity="0.78"/>
+      <stop offset="0.55" stop-color="#8B80E0" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#8B80E0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sheen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(174 62) rotate(28) scale(190 120)">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.46"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="256" y1="300" x2="256" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#04101d" stop-opacity="0"/>
+      <stop offset="1" stop-color="#04101d" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="70" y1="26" x2="456" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="0.38" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#A9DCFF" stop-opacity="0.44"/>
+    </linearGradient>
+    <linearGradient id="pi" x1="256" y1="148" x2="256" y2="364" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#E4F1FF"/>
+    </linearGradient>
+    <filter id="piShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#03101f" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <rect width="512" height="512" fill="url(#base)"/>
+    <rect width="512" height="512" fill="url(#glowTeal)"/>
+    <rect width="512" height="512" fill="url(#glowAzure)"/>
+    <rect width="512" height="512" fill="url(#glowIris)"/>
+    <rect width="512" height="512" fill="url(#sheen)"/>
+    <rect width="512" height="512" fill="url(#shade)"/>
+    <use href="#bubble" fill="none" stroke="url(#rim)" stroke-width="14"/>
+  </g>
+
+  <g fill="none" stroke="url(#pi)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" filter="url(#piShadow)">
+    <path d="M 168 180 H 344"/>
+    <path d="M 214 180 C 212 244 204 298 180 334"/>
+    <path d="M 300 180 C 300 246 310 300 334 334"/>
+  </g>
+</svg>
