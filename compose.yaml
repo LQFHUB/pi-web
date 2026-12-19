@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     environment:
-      PORT: "30141"
+      PORT: "30241"
       PI_WEB_HOSTNAME: 0.0.0.0
       PI_WEB_NO_OPEN: "1"
       PI_CODING_AGENT_DIR: /home/node/.pi/agent
@@ -14,7 +14,7 @@ services:
       PI_WEB_FRAME_ANCESTORS: ${PI_WEB_FRAME_ANCESTORS:-}
       PI_WEB_SKIP_VERSION_CHECK: "1"
     ports:
-      - "127.0.0.1:${PI_WEB_PORT:-30141}:30141"
+      - "127.0.0.1:${PI_WEB_PORT:-30241}:30241"
     volumes:
       - pi-agent-data:/home/node/.pi/agent
       - pi-cwd-data:/home/node/pi-cwd

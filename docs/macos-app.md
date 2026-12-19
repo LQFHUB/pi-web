@@ -34,7 +34,7 @@ If macOS says Pi Web **is damaged**, the download is incomplete. Download it aga
 - The app has no window and no Dock icon. It lives in the menu bar as **π**: Open Pi Web, Show Server Log, Quit Pi Web. If you installed Pi Web as an app from the browser (PWA), that is the one Pi Web icon in the Dock.
 - Open Pi Web.app again while it runs and it opens the page. This also works when the menu bar hides the π.
 - Quit from the π menu stops the server.
-- If port 30141 is already taken, most often by a Pi Web started with `npx` or `pi-web`, the app offers to open what runs there.
+- If port 30241 is already taken, most often by a Pi Web started with `npx` or `pi-web`, the app offers to open what runs there.
 - Menus follow the macOS language: English, Simplified and Traditional Chinese, Korean and Russian.
 
 Pi Web.app reads and writes the same `~/.pi/agent` as the `pi` CLI and the npm version of Pi Web: sessions, settings, models and plugins are shared.
@@ -43,7 +43,7 @@ Commands the agent and the terminal run see the same `PATH` as your login shell,
 
 ## Access from Other Devices
 
-To use Pi Web from a phone or tablet on the same Wi-Fi, choose **Allow Access from Other Devices** in the π menu and set a password of at least 8 characters. Pi Web restarts listening on the network; the π menu then copies its address (`http://<this Mac's address>:30141`) and changes the password. Every browser signs in once with it, this Mac's included. Choose the item again to turn it off.
+To use Pi Web from a phone or tablet on the same Wi-Fi, choose **Allow Access from Other Devices** in the π menu and set a password of at least 8 characters. Pi Web restarts listening on the network; the π menu then copies its address (`http://<this Mac's address>:30241`) and changes the password. Every browser signs in once with it, this Mac's included. Choose the item again to turn it off.
 
 Anyone on that network who has the password can run commands on this Mac, and the connection is not encrypted: turn it on only on a network you trust, and use a trusted VPN to reach Pi Web from elsewhere. A sleeping Mac does not answer. The password is kept in `~/Library/Application Support/Pi Web/remote-access-password`, readable by your user only.
 

@@ -38,7 +38,7 @@ Pi Web requires Node.js 22.19.0 or newer. Check your version with `node --versio
 npx @agegr/pi-web@latest
 ```
 
-If no browser opens, go to [http://127.0.0.1:30141](http://127.0.0.1:30141).
+If no browser opens, go to [http://127.0.0.1:30241](http://127.0.0.1:30241).
 
 To install the `pi-web` command globally:
 
@@ -66,7 +66,7 @@ Options of the `pi-web` command. A command-line option overrides its environment
 | Option or environment variable | Purpose | Default |
 | --- | --- | --- |
 | `--help`, `-h` | Print startup options and exit | — |
-| `--port <port>`, `-p <port>`, or `PORT` | Server port | `30141` |
+| `--port <port>`, `-p <port>`, or `PORT` | Server port | `30241` |
 | `--hostname <host>`, `-H <host>`, or `PI_WEB_HOSTNAME` | Bind hostname | `127.0.0.1` |
 | `--no-open` or `PI_WEB_NO_OPEN=1` | Do not open a browser automatically | Browser opens |
 | `PI_WEB_APP_NAME` | Name of the installed PWA | `Pi Web` |
@@ -147,7 +147,7 @@ npm install
 npm run dev
 ```
 
-The development server runs at [http://127.0.0.1:30141](http://127.0.0.1:30141). Run the common checks with:
+The development server runs at [http://127.0.0.1:30241](http://127.0.0.1:30241). Run the common checks with:
 
 ```bash
 npm test

@@ -42,7 +42,7 @@ namespace PiWeb
     sealed class TrayApp : ApplicationContext
     {
         public const string AppName = "Pi Web";
-        const string DefaultPort = "30141";
+        const string DefaultPort = "30241";
 
         readonly string appDir = Path.GetDirectoryName(Application.ExecutablePath);
         readonly string port = Environment.GetEnvironmentVariable("PORT") ?? DefaultPort;

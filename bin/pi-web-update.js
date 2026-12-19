@@ -7,9 +7,12 @@ const fs = require("fs");
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const path = require("path");
 
-const NPM_LATEST_URL = "https://registry.npmjs.org/@agegr%2Fpi-web/latest";
+// The package name comes from package.json so a fork keeps checking its own registry package.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const PACKAGE_NAME = require("../package.json").name;
+const NPM_LATEST_URL = `https://registry.npmjs.org/${encodeURIComponent(PACKAGE_NAME)}/latest`;
 const FETCH_TIMEOUT_MS = 10_000;
-const MANUAL_COMMAND = "npm install -g @agegr/pi-web@latest";
+const MANUAL_COMMAND = `npm install -g ${PACKAGE_NAME}@latest`;
 
 // Port of lib/app-update.ts (bin cannot import TypeScript).
 function parseStableVersion(version) {
@@ -64,14 +67,16 @@ function realpathOrSelf(target, realpath = fs.realpathSync) {
   }
 }
 
-// "global": pkgDir is <npm root -g>/@agegr/pi-web; "npx": an npx cache; else "other".
-function getInstallKind({ pkgDir, npmRoot, realpath = fs.realpathSync }) {
+// "global": pkgDir is <npm root -g>/<scope>/<name>; "npx": an npx cache; else "other".
+function getInstallKind({ pkgDir, npmRoot, realpath = fs.realpathSync, packageName = PACKAGE_NAME }) {
   const realPkgDir = realpathOrSelf(pkgDir, realpath);
   if (realPkgDir.split(/[\\/]/).includes("_npx")) return "npx";
   if (!npmRoot) return "other";
+  const expectedScope = packageName.startsWith("@") ? packageName.slice(0, packageName.indexOf("/")) : "";
+  const expectedBasename = packageName.slice(packageName.lastIndexOf("/") + 1);
   const inGlobalRoot =
-    path.basename(realPkgDir) === "pi-web" &&
-    path.basename(path.dirname(realPkgDir)) === "@agegr" &&
+    path.basename(realPkgDir) === expectedBasename &&
+    (!expectedScope || path.basename(path.dirname(realPkgDir)) === expectedScope) &&
     realpathOrSelf(path.dirname(path.dirname(realPkgDir)), realpath) === realpathOrSelf(npmRoot, realpath);
   return inGlobalRoot ? "global" : "other";
 }
@@ -87,7 +92,7 @@ function getGlobalNpmRoot() {
 }
 
 function runNpmInstall(version) {
-  const invocation = findNpmInvocation(["install", "-g", `@agegr/pi-web@${version}`]);
+  const invocation = findNpmInvocation(["install", "-g", `${PACKAGE_NAME}@${version}`]);
   if (!invocation) return null;
   const result = spawnSync(invocation.command, invocation.args, { stdio: "inherit" });
   return result.status ?? 1;
@@ -129,7 +134,7 @@ async function runUpdate({
 
   const kind = getInstallKind({ pkgDir, npmRoot: getNpmRoot(), realpath });
   if (kind === "npx") {
-    error("This pi-web runs from the npx cache. Run `npx @agegr/pi-web@latest` instead.");
+    error(`This pi-web runs from the npx cache. Run \`npx ${PACKAGE_NAME}@latest\` instead.`);
     return 1;
   }
   if (kind !== "global") {
