@@ -58,7 +58,7 @@ export function countFaviconUnread(unreadSessionIds: Set<string>, hiddenFinished
 
 let lastSyncedKey: string | null = null;
 let baseIconPromise: Promise<HTMLImageElement | null> | null = null;
-const defaultIconHrefs = new Map<HTMLLinkElement, string>();
+const defaultIcons = new Map<HTMLLinkElement, { href: string; type: string | null }>();
 
 function getIconLinks(): HTMLLinkElement[] {
   return [...document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]')];
@@ -108,7 +108,10 @@ async function drawBadgedIcon(badge: FaviconBadge, key: string): Promise<void> {
   }
   if (lastSyncedKey !== key) return;
   const url = canvas.toDataURL("image/png");
-  for (const link of getIconLinks()) link.href = url;
+  for (const link of getIconLinks()) {
+    link.href = url;
+    link.setAttribute("type", "image/png");
+  }
 }
 
 export function syncFaviconBadge(counts: FaviconBadgeCounts): void {
@@ -118,11 +121,17 @@ export function syncFaviconBadge(counts: FaviconBadgeCounts): void {
   if (key === lastSyncedKey) return;
   lastSyncedKey = key;
   if (!badge) {
-    for (const [link, href] of defaultIconHrefs) link.href = href;
+    for (const [link, original] of defaultIcons) {
+      link.href = original.href;
+      if (original.type === null) link.removeAttribute("type");
+      else link.setAttribute("type", original.type);
+    }
     return;
   }
   for (const link of getIconLinks()) {
-    if (!defaultIconHrefs.has(link)) defaultIconHrefs.set(link, link.href);
+    if (!defaultIcons.has(link)) {
+      defaultIcons.set(link, { href: link.href, type: link.getAttribute("type") });
+    }
   }
   void drawBadgedIcon(badge, key);
 }
