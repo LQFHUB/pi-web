@@ -24,7 +24,9 @@
 # misc
 .DS_Store
 *.pem
+.idea/
 /.agents/
+/public/style-demos/
 /skills-lock.json
 
 # debug
